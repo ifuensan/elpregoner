@@ -1,0 +1,391 @@
+\documentclass[a4paper,11pt,spanish,twoside]{article} 
+%%\usepackage[a4paper,top=10cm,left=3cm,right=2cm]{geometry}
+\parindent       0.7 cm   % indentació principio de párrafo
+\parskip           1 ex   % espacio vertical extra antes de párrafo
+\usepackage{pslatex} %%font = {bookman | newcent | palatino | times |pslatex}
+\usepackage{indentfirst}
+\usepackage[latin1]{inputenc}   %% o bien 
+%%\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[pdftex]{graphics}
+\usepackage{fullpage}
+%\usepackage{palatino}          % Usar tipo Times-Roman
+%\usepackage[T1]{fontenc}    % Usar la codificación T1
+%\pagestyle{headings}
+\usepackage{makeidx} %crear indices
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{titlesec}     % para 
+\usepackage{hyperref}     % poner enlaces en pdf
+\usepackage{graphicx} % los graficos
+\usepackage[right]{eurosym} %% los euros a la derecha \euro{} \EUR{14.30}
+\usepackage{color} % los colores 
+\usepackage{float} % para lo de flotar las tablas
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{fullpage}
+\usepackage{qtree}
+%\usepackage{glossary}
+%%% cambiar el formato de los titulos de los capitulos
+\titleformat{\chapter}[display]
+{\normalfont\LARGE\filcenter}   %% cambiar tipo letra \sffamily
+{\titlerule[0.5pt]% 1pt
+ \vspace{0.5pt}%1pt
+ \titlerule
+ \vspace{1pc}%1pc
+ \LARGE\MakeUppercase{\chaptertitlename} \thechapter}
+{1pc} %1pc
+{\titlerule
+ \vspace{-1pc}%1pc
+ \Huge}
+
+%%\makeglossary
+\makeindex
+\hyphenation{piensa-solutions}
+\hyphenation{elpregoner}
+%---------------
+\begin{document}
+%---------------
+\renewcommand{\tablename}{Tabla}
+
+
+\title{\vspace{-5pc}IG31. Proyectos Informáticos de Gestión\\ Análisis (Periódico en Línea) \\ elPregoner.net}
+%%\author{{Realizado por \\ Iván Fuentes Sánchez} \\ {\small \em Universitat Jaume I}}
+\author{ {\sl Iván Fuentes Sánchez}\\ %% 
+{\small \em Universitat Jaume I - Escola Superior de Tecnologia i Ciències Experimentals} \\
+{\small Tutor: \em Jose Pascual, Gumbau Mezquita}
+}
+%%ESTO PARA BOOK \frontmatter % Incluye: título, prólogo, índices
+\maketitle
+\tableofcontents
+\listoffigures 
+%%\printglossary
+%%ESTO PARA BOOK \mainmatter
+
+%----------CAPITULO----------------
+%%\chapter{Propuesta Técnica} %%ESTO PARA BOOK 
+%----------CAPITULO----------------
+
+\newpage
+%----------------------------------
+\section{Introducción} %%HORAS = 2+1
+%----------------------------------
+El análisis del sistema es la parte que nos compete en el siguiente apartado. Mediante este, trataremos de desarrollar y
+profundidad la definición de requisitos de usuario que realizamos en el apartado anterior y transformarla en una especificación del sistema. 
+Y que sirva de base para la posterior fase de diseño del sistema. Trataremos de ver como funciona cada uno de los componentes del 
+sistema por separado, para posteriormente unirlos y ver como interactúan en conjunto.
+ 
+Interpretaremos los hechos, se identificarán los problemas y el uso de la información para realizar un sistema que
+funcione perfectamente. Para realizar la representación del sistemas utilizaremos dos modelos, el modelo de procesos y el modelo
+de datos. Este tipo de análisis es el denominado estructurado y en él se utilizarán las siguientes técnicas:
+\begin{itemize}
+\item{Modelado de procesos: Pretendemos obtener un modelo de datos que contemple
+todas las entidades, relaciones, atributos y reglas de negocio necesarias para dar respuesta a
+dichas necesidades de información.}
+	\begin{itemize}
+		\item{Diagramas de flujo de datos (DFD).}
+		\item{Diccionario de datos.}
+		\item{Documentación de los flujos y los almacenes.}
+		\item{Descripción de las funciones.}
+	\end{itemize}
+\item{Modelo de datos: El objetivo de esta tarea es identificar y definir las entidades que quedan dentro del
+ámbito del sistema de información, los atributos de cada entidad (diferenciando aquellos que
+pueden convertirse en identificadores de la entidad), los dominios de los atributos y las
+relaciones existentes entre las entidades, indicando las cardinalidades mínimas y máximas.
+Estas relaciones pueden ser múltiples, recursivas, de explosión e implosión, generalizaciones y
+agregaciones.}
+	\begin{itemize}
+		\item{Modelo conceptual de datos (MCD).}
+		\item{Documentación del modelo.}
+		\item{Descripción de las reglas de negocio.}
+	\end{itemize}
+\end{itemize}
+
+
+
+
+\newpage
+%----------------------------------
+\section{Modelado de procesos}
+%----------------------------------
+
+
+\subsection{Identificación de los componentes del DFD}
+Previamente a identificar cada elemento del SI, me gustaría aclarar dos puntos. 
+Se trata de la nomenclatura empleada a la hora de referirme a los almacenes, se ha
+generalizado a todo tipo de persona como usuario con el fin de tener un único 
+almacén. En definitiva todo el mundo es usuario del sistema, sus accesos a determinadas
+zonas del sistema se gestionar mediante su rol o tipo de usuario.
+El otro punto a aclarar es también acerca de como nombramos a un determinado almacén, se 
+trata de los Artículos. Dentro del término artículos se englobarán los distintos tipos que
+que existan o que el editor desee crear (si fuera necesario algún tipo nuevo): Editorial,
+columna, comentario, noticia, etc.
+
+\subsubsection{Entidades externas}
+Nos referimos a las entidades que son fuente y\/o destino de información. 
+Se han identificado las siguientes:
+\begin{itemize}
+\item{Editor}
+\item{Redactor}
+\item{Suscriptor}
+\item{Visitante}
+\item{Sistema de pago Seguro}
+\end{itemize}
+
+\subsubsection{Almacenes}
+En el sistema representan la información que permanece guardada para su posterior consulta
+o modificación. Se han identificado los siguientes:
+\begin{itemize}
+\item{Usuarios}
+\item{Artículos}
+\item{Ediciones}
+\item{Multimedia}
+\item{Secciones}
+\item{Suscripciones}
+\item{Tipos de artículos}
+\end{itemize}
+
+
+\subsection{Diagramas de flujo de datos (DFD)}
+%----------------------------------
+He realizado algunas modificaciones el diagrama de contexto, subsanando errores 
+al crearlo y después sustituyendo flujos que no quedaban del todo claro.
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{contexto}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Diagrama de contexto]{\small Diagrama de contexto}     
+		\label{diagcontex2} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+Paso a describir los distintos procesos en que ha sido explosionado el diagrama de contexto:
+\begin{itemize}
+\item{\textbf{Controlar acceso de usuarios:} Este proceso recibe del usuario su login
+ y contraseña. este compara esos datos en el almacén de usuarios si los datos son
+ correctos. En caso de responder afirmativamente se le permite la entrada al SI, de lo
+ contrario informa del fallo y se aportan opciones para recordar contraseña o darse de
+ alta en el SI.  Además debe controlar el último acceso de cada usuario guardando la
+ fecha, la hora y sus datos.}
+ 
+\item{\textbf{Mantener usuarios:} Aquí se realizan las tares de dar de alta, baja o modificar
+ usuarios del sistema. Se les asignan tipos de usuarios para que puedan acceder a las
+ partes del SI que deben usar por su rol.}
+
+\item{\textbf{Registrar suscripciones:} Se encarga de llevar la creación, modificación o
+ eliminación de suscripciones. Atiende las peticiones de los suscriptores ante una de 
+ estas operaciones. También el editor hace uso de la este, ya que deberá poder consultar
+ ESTADÍSTICAS e INFORMES acerca de las suscripciones , para ver (por ejemplo) que
+ secciones funcionan mejor o cuales son más demandadas.}
+
+\item{\textbf{Redacción:} Este proceso se encarga de gestionar las altas, bajas y modificaciones de 
+ los artículos. Además recibe los datos que provienen de los artículos, lo cuales son 
+ producidos por los redactores. Gestiona también su correcta composición, además del
+ envío a la EDICIÓN.}
+
+\item{\textbf{Edición:} En este proceso se gestionan las secciones que componen el periódico. 
+ Permitirá la selección de los artículos que los redactores pusieron a disposición del 
+ editor (enviadas), además de poder organizarlas por sección o a partir de otros índices. 
+ Mediante este proceso el editor podrá dar de alta, baja o modificar una edición y
+ asociar determinadas noticias a las secciones de esta. Como resultado de la finalización
+ de la edición se publicará la web.}
+
+\end{itemize}
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{explosion1}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Primera explosión]{\small Primera explosión}     
+		\label{primeraexplo} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{suscripcion}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Segunda explosión, Suscripción]{\small Segunda explosión, Suscripción}     
+		\label{suscrip} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{redaccion}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Segunda explosión, redacción]{\small Segunda explosión, redacción}     
+		\label{segunexpredac} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{edicion}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Segunda explosión, edición]{\small Segunda explosión, edición}     
+		\label{segunexpedic} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+
+
+%----------------------------------
+\subsection{Diccionario de datos}
+%----------------------------------
+En el diccionario de datos realizaremos la descripción lógica de la información que 
+representan los almacenes de información y cada uno de los flujos que aparecen en el modelo
+gráfico. Esta documentación se aporta en los informes que genera el programa Visible
+Analyst, que podemos ver en el documento anexo.
+
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Datos]{elementos.txt}
+%----------------------------------
+\subsection{Documentación de los flujos y los almacenes}
+%----------------------------------
+
+%*********************************
+\subsubsection{Almacenes}
+%*********************************
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Clientes}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{Aquí se guardará la información de cada uno de los usuarios del periódico en linea (suscriptores, editor y redactores).}\\ \hline
+	Estructura & \multicolumn{2}{p{10cm}|}{Num usuario + Datos personales + Fecha de Alta + Fecha de baja + Tipo de usuario + [Forma de pago] + Activo}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Secciones}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{Se guarda la división de secciones que
+se utiliza en todo el periódico.}\\ \hline
+	Estructura& \multicolumn{2}{p{10cm}|}{idSeccion + Descripcion + fecha alta + fecha baja + activa}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Suscripciones}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{Guardara las suscripciones que
+realizan los suscriptores, así como su estado.}\\ \hline
+	Estructura& \multicolumn{2}{p{10cm}|}{idSuscripcion + idUsuario + idSeccion + activa +fecha alta + fecha baja + idPeriodo + forma de pago + confirmacion pago}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Artículos}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{En este almacén se guardan los datos
+ que componen un artículo.}\\ \hline
+	Estructura& \multicolumn{2}{p{10cm}|}{idArticulo + tipoArticulo + idUsuario +
+ fecha creacion + fecha publicacion + idEdicion + idSeccion + Estado + Composicion Articulo
+ + Multimedia}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Ediciones}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{Guarda los datos referentes a cada
+edición generada.}\\ \hline
+	Estructura& \multicolumn{2}{p{10cm}|}{idEdicion + Fecha + 1\{idArticulos\}n }\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\multicolumn{3}{|p{10cm}|}{\textbf{Multimedia}}\\ \hline
+	Descripción & \multicolumn{2}{p{10cm}|}{Guarda los links donde se encuentran en el
+servidor los documentos (vídeo, fotos, etc) que se añaden a las noticias).}\\ \hline
+	Estructura& \multicolumn{2}{p{10cm}|}{idMedia + idArticulo + link + tipoMedia\{idArticulos\}n }\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=almacenes]{almacenes.txt}
+
+
+%----------------------------------
+\subsubsection{Descripción de las funciones}
+%----------------------------------
+
+
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Procesos]{procesos.txt}
+               
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Flujos]{flujos.txt}             
+
+
+
+
+
+
+
+
+
+%----------------------------------
+\section{Modelo de datos}
+%----------------------------------
+
+%----------------------------------
+\subsection{Modelo conceptual de datos (MCD)}
+%----------------------------------
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{mcd}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Modelo conceptual de datos]{\small Modelo conceptual de datos}     
+		\label{mcd1} 
+		\end{quote}
+	\end{center}
+\end{figure}
+%----------------------------------
+\subsection{Documentación del modelo de datos}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Modelo conceptual de datos]{mcd.txt}
+
+
+
+\newpage
+\begin{thebibliography}{10}
+\bibitem{Sommerville} Sommerville, I., 2005. Ingeniería de software (7ª edición)
+\bibitem{metrica} Métrica v3 \\ \url{http://www.csi.map.es/csi/metrica3/}
+\bibitem{w3c} W3C Accesibility \\ \url{http://www.w3c.es/Traducciones/es/WAI/intro/accessibility}
+\bibitem{cermi} Cermi, Comité Español de Representantes de Personas con Discapacidad \\ \url{http://www.cermi.es}
+\bibitem{taw} Test de accesibilidad web \\ \url{http://www.tawdis.net/taw3/cms/es}
+\bibitem{validator} W3C Markup Validation Service \\ \url{http://validator.w3c.org}
+\bibitem{apuntes} Cristina Campos, Reyes Grangel y Vicente Verde. Apuntes d'Enginyeria del Programari de gestió I (IG16)
+\bibitem{wikipedia} Wikipedia \\ \url{http://es.wikipedia.org/wiki/Portada}
+\end{thebibliography}
+\printindex
+%-------------
+\end{document}
+%-------------

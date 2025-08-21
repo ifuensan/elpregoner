@@ -1,0 +1,862 @@
+\documentclass[a4paper,11pt,spanish,twoside]{article} 
+%%\usepackage[a4paper,top=10cm,left=3cm,right=2cm]{geometry}
+\parindent       0.7 cm   % indentació principio de párrafo
+\parskip           1 ex   % espacio vertical extra antes de párrafo
+\usepackage{pslatex} %%font = {bookman | newcent | palatino | times |pslatex}
+\usepackage{indentfirst}
+\usepackage[latin1]{inputenc}   %% o bien 
+%%\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[pdftex]{graphics}
+\usepackage{fullpage}
+%\usepackage{palatino}          % Usar tipo Times-Roman
+%\usepackage[T1]{fontenc}    % Usar la codificación T1
+%\pagestyle{headings}
+\usepackage{makeidx} %crear indices
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{titlesec}     % para 
+\usepackage{hyperref}     % poner enlaces en pdf
+\usepackage{graphicx} % los graficos
+\usepackage[right]{eurosym} %% los euros a la derecha \euro{} \EUR{14.30}
+\usepackage{color} % los colores 
+\usepackage{float} % para lo de flotar las tablas
+%\usepackage{glossary}
+%%% cambiar el formato de los titulos de los capitulos
+\titleformat{\chapter}[display]
+{\normalfont\LARGE\filcenter}   %% cambiar tipo letra \sffamily
+{\titlerule[0.5pt]% 1pt
+ \vspace{0.5pt}%1pt
+ \titlerule
+ \vspace{1pc}%1pc
+ \LARGE\MakeUppercase{\chaptertitlename} \thechapter}
+{1pc} %1pc
+{\titlerule
+ \vspace{-1pc}%1pc
+ \Huge}
+
+%%\makeglossary
+\makeindex
+\hyphenation{piensa-solutions}
+\hyphenation{elpregoner}
+%---------------
+\begin{document}
+%---------------
+\renewcommand{\tablename}{Tabla}
+
+
+\title{\vspace{-5pc}IG31. Proyectos Informáticos de Gestión\\ Propuesta Técnica (Periódico en Línea) \\ elPregoner.net}
+%%\author{{Realizado por \\ Iván Fuentes Sánchez} \\ {\small \em Universitat Jaume I}}
+\author{ {\sl Iván Fuentes Sánchez}\\ %% 
+{\small \em Universitat Jaume I - Escola Superior de Tecnologia i Ciències Experimentals} \\
+{\small Tutor: \em Ricardo Chalmenta Rosaleñ}
+}
+%%ESTO PARA BOOK \frontmatter % Incluye: título, prólogo, índices
+\maketitle
+\tableofcontents
+\listoffigures 
+%%\printglossary
+%%ESTO PARA BOOK \mainmatter
+
+%----------CAPITULO----------------
+%%\chapter{Propuesta Técnica} %%ESTO PARA BOOK 
+%----------CAPITULO----------------
+%----------------------------------
+\section{Introducción} %%HORAS = 3+1+3
+%----------------------------------
+\paragraph{Los proyectos existen en todos los ámbitos de la vida. Al desarrollar un trabajo único con una 
+duración determinada nos encontramos ante un proyecto. Pero, la gestión de proyectos, es algo más 
+novedoso que nació cerca de los años sesenta y que se ha ido desarrollando hasta llegar a nuestros días.
+Mediante esta disciplina se pretende conseguir el éxito en un proyecto, o lo que es lo
+ mismo, organizar y administrar los recursos de manera que se finalice el trabajo alcanzando
+ unos objetivos, y dentro de unos costes y plazos definidos. Comenzar a construir 
+cualquier producto de ingeniería sin un concienzudo estudio previo, significaría el fracaso
+ del mismo. Por lo que debemos prestar especial interés a esta tarea, considerándola como la
+ más importante dentro nuestro proyecto. Y pensar que éste, es un ente vivo, sujeto a los
+ cambios que irán apareciendo durante la consecución del mismo. Mediante el control de los
+ diferentes componentes del proyecto será posible conocer en todo momento que problemas se
+ producen, para así poder resolverlos más pronto que tarde. Y evitar, las tan indeseadas,
+ desviaciones (temporales y económicas). Se establecerán unos puntos de control, denominados 
+también hitos, que servirán como detectores para realizar las correcciones antes mencionadas.}
+ 
+\subparagraph{La tarea inicial del proyecto es la propuesta técnica, la cual define claramente la especificación 
+del proyecto. Primeramente, se definen los objetivos que deberá cumplir el sistema de información. 
+Los cuales, serán de carácter funcional y organizativo, y deberán dar respuesta al ``por qué" del 
+desarrollo del sistema.Una vez identificados los objetivos, se describirá el alcance donde identificará 
+los puntos que se desean lograr, las áreas de negocio involucradas y las interacciones con los actores 
+externos al sistema de información, de ahora en adelante SI.}
+
+\subparagraph{Como resultado de las tareas anteriores, estaremos ya en condiciones de obtener la definición de requisitos. 
+Estos, describirán de manera exhaustiva las condiciones que debe cumplir el SI, teniendo en cuenta las 
+restricciones planteadas. Esta definición será un fiel reflejo de la visión que el futuro usuario tendrá del 
+sistema.Y para plasmar de un modo gráfico y sencillo el alcance del sistema emplearemos el diagrama de flujo
+ de datos (DFD) donde podremos observar como se transforman los datos del sistema y se producen los flujos
+ de información dentro del mismo.}
+
+\subparagraph{Otro aspecto importante a tratar, será la tecnología empleada (tanto software como hardware) en la 
+realización del estudio del proyecto, así como en el desarrollo y en la posterior implantación del 
+SI.En todo proyecto encontramos la planificación la cual nos va definir las acciones a realizar, así
+ como, los plazos en que se realizarán cada una de estas acciones. Todo consumo de recursos tiene intrínsecamente 
+relacionado con un coste, y la enumeración de cada coste que compone el proyecto y su computo total
+formarán el último apartado de la memoria, el presupuesto.}
+
+\newpage
+%----------------------------------
+\section{Objetivos del sistema a desarrollar}
+%----------------------------------
+Esta aplicación web surge como respuesta a las necesidades del periódico ``El Pregoner''. Este periódico
+no dispone de pagina web y ha visto mermada su venta en ``papel'' debido al creciente uso de Internet
+para estar al día de cualquier hecho actual. La nueva imagen en línea de este periódico será,
+``elPregoner.net'' y los objetivos generales son el diseño e implementación de un portal web que
+permita la publicación y edición del periódico en línea. 
+El sistema debe permitir la creación de artículos por parte de los redactores. Dichos artículos
+serán gestionados por el editor, el cual publicará la edición diaria del periódico mediante un criba
+previa. También decidirá las diferentes secciones (internacional, nacional, Castellón,
+Valencia, Alicante, tecnología, etc.) que componen el diario. Seguidamente, los lectores previa
+autenticación, serán capaces de acceder al portal y luego a las secciones donde estén suscritos,
+pudiendo realizar suscripciones de período variable (un mes, un trimestre, un año, etc.). El lector
+que decida no suscribirse a ninguna sección, podrá ver la primera plana y un pequeño resumen de la
+noticia que seleccione.
+
+
+
+%----------------------------------
+\section{Alcance}
+%----------------------------------
+El alcance del sistema define la funcionalidad que debe cumplir el mismo. Los puntos de vista 
+que debe cubrir, son: alcance organizacional (la interacción del sistema con organizaciones
+externas), alcance funcional (que áreas dentro del periódico se verán afectadas por el SI) y
+alcance informático (los propios módulos del SI).
+
+%----------------------------------
+\subsection{Alcance organizativo e informático}
+%----------------------------------
+Este SI no debería tiene la necesidad de comunicarse con sistemas externos u organizaciones, ya que 
+no depende de otra fuentes de información más que las que proporcionan los redactores, suscriptores 
+y el propio editor que como bien hemos dicho forman parte del SI. 
+Pero, opcionalmente este sistema podría comunicarse con sistemas de pago seguro  para realizar las
+suscripciones (tipo PayPal o los que implementan webs de la mayoría de bancos o cajas).
+Para facilitar la interacción con el usuario el SI incorpora la capacidad de ser mostrado en varios
+idiomas. Como base son Castellano y Valenciano, que podrán ser ampliados con el módulo idiomático
+necesario. Las noticias serán mostradas en el idioma que el redactor las ha generado.
+
+%************************************
+\subsection{Alcance funcional}
+%************************************
+Todo sistema basado en un soporte informático debe cumplir una serie de atributos, para que el desarrollo del mismo sea del todo correcto \cite{Sommerville}:
+\begin{itemize}
+\item{ \bf{Seguro} y \bf{fiable}:}
+	\begin{itemize}
+	\item El acceso de todos los usuarios del sistema debe estar debidamente controlado.
+	\item Se incluirán formas de pago seguro para realizar las suscripciones.
+	\item La aplicación pedirá confirmaciones para evitar posibles errores de los usuarios del
+			sistema.
+	\end{itemize}
+\item{ {\bf Mantenible:} para que futuras modificaciones no supongan un coste excesivo, tanto
+ temporal como de otros recursos. Y deberá estar acompañado de un documentación suficientemente
+ completa con las pertinentes revisiones.}
+\item{ {\bf Centrado en el usuario:} al considerar la usuario del sistema como el principal actor,
+ debemos contemplar características tales como las facilidad de aprendizaje, la flexibilidad a la
+ hora de intercambiar información SI-usuarios) y el nivel de apoyo al usuario para facilitar el 
+logro de sus objetivos. También incluirá ayudas técnicas para conseguir que cualquier persona independiente de sus capacidades físicas o técnicas tenga la posibilidad de utilizar el periódico \cite{w3c} \cite{taw}.}
+\end{itemize}
+
+Y como toda empresa, el SI deberá generar {\bf beneficios} económicos. La fuente de ingresos provendrá
+de la cuota pagada por los suscriptores y de la publicidad (que estará incluida a modo de noticia en
+la sección pertinente o mediante banners seleccionados por el editor). Queda fuera del alcance del SI
+la gestión contable de estos cobros.
+
+Teniendo en cuenta las anteriores consideraciones, pasamos ahora a definir cada funcionalidad del SI.
+Como hemos observado en todo el discurso, se distinguen claramente tres actores clave en el documento
+que son el editor, los redactores y los suscriptores. Basándonos en ellos hablaremos en detalle de
+cada competencia del SI:
+\begin{itemize}
+\item{ {\bf Editor:} El SI proporcionará las funcionalidades necesarias para desempeñar las tareas
+del redactor, que son:
+	\begin{itemize}
+	\item{Configurar las secciones del periódico: formulario muy básico que permitirá crear, borrar
+			o modificar las secciones.}
+	\item{Seleccionar y organizar las noticias recibidas: partiendo de un listado de noticias, el 
+			editor podrá ver las que han sido enviadas por los redactores y seleccionar o desechar
+			las que el decida.}
+	\item{La edición: Aquí podrá abrir una nueva edición, modificar alguna existente y tras esto
+			poder generar la web definitiva.}
+	\item{Gestionar la publicidad basada en banners y noticias publicitarias.}
+	\end{itemize}
+}
+\item{{\bf Redactores:} El SI proporcionará una herramienta que permitirá al redactor confeccionar las
+noticias de un modo eficaz y sencillo, mediante plantillas tipo. Además deberá estructurar los
+distintos apartados propios de la noticia (titular, lid o entradilla, el cuerpo y la
+multimedia necesaria). El redactor seleccionará la sección candidata para su noticia.
+Tras este proceso el redactor podrá enviarla al editor y la herramienta acompañará la noticia del
+nombre del propietario, la hora y la fecha de envío. Y tras la publicación en la edición, el SI
+informará al redactor.}
+\item{{\bf Suscriptores:} Existe la posibilidad que un lector no se suscriba a ninguna de las secciones,
+con lo que el SI solo le mostrará la primera plana y los resúmenes de las noticias que hay en esta.
+Si el usuario decide formar parte del periódico se le permitirá darse de alta, baja, modificar sus
+datos y ampliar o reducir las secciones a las que están suscritos. Los periodos de suscripción será
+variables (un mes, un trimestre, anual, etc.). Las secciones y la duración temporal serán las
+variables con las que se generará el importe a abonar por el suscriptor. }
+\end{itemize}
+
+\newpage
+%----------------------------------
+\section{Definición de requisitos}
+%----------------------------------
+
+%************************************
+\subsection{Requisitos funcionales}
+%************************************
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-G0}& \multicolumn{2}{l|}{Autorización de usuarios}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-E1, RD-R1, RD-S1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá a los usuarios entrar al SI, autenticando sus datos.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{Los usuarios deben estar dados de alta.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{5}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Ir a apartado de autorización.\\  \cline{2-3}
+	& P2 & Introducir nombre de usuario y contraseña.\\  \hline
+	& P3 & Confirmación correcta autorización\\  \hline
+	& P4 & El SI muestra la página dependiendo del tipo de usuario. \\ \hline
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{El SI muestra la página dependiendo del usuario ya autenticado en el mismo.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P3 & Error al comprobar usuario y contraseña, volver a P2 y dar opción de entrar sin autorización.\\ \cline{2-3}
+editor no activo.\\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{1000 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Un usuario no autenticado es un suscriptor sin permisos para ver las secciones al completo, con lo que
+																solamente obtiene una visión parcial del SI (primera plana y resúmenes de la primera plana).}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-G1}& \multicolumn{2}{l|}{Gestionar editor y redactores}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-E1,RD-R1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá al editor la creación, modificación y baja de los redactores, así como sus propios datos}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El editor estará autenticado en el sistema, por lo tanto debe estar dado de alta
+																en el mismo.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{5}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Entra en la sección del editor.\\  \cline{2-3}
+	& P2 & Va al apartador de mantenimiento del equipo de trabajo.\\  \hline
+	& P3 & Selecciona el tipo de usuario. \\ \hline
+	& P4 & Realiza la acción (alta, baja o modificación) y la guarda. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{El SI envía muestra la confirmación de los cambios por pantalla. En el caso del alta y la baja da la confirmación mediante un correo.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P4 & Si se cambian datos de los usuarios los modifica.\\ \cline{2-3}
+	&  & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{10 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Cada conjunto de operaciones realizadas sobre los datos, exigirá la confirmación previa a guardar los
+datos en el SI. Si ha de eliminar algún redactor, no lo elimina realmente. Quedan en el sistema sus noticias y datos de referencia, aunque aparece como
+editor no activo.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-G2}& \multicolumn{2}{l|}{Búsqueda de artículos}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-A1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá a editor, redactores y suscriptores buscar artículos, en base a una serie de 
+																criterios que podrán seleccionar.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El editor deberá estar autenticado en el sistema.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{4}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Introducir datos a buscar\\  \cline{2-3}
+	& P2 & Seleccionar tipo de búsqueda (titulo, palabra clave, etc.)\\  \hline
+	& P3 & Mostrar resultado. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Edición terminada y web publicada.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P3 & Error: no ha dado resultado la búsqueda.\\ \cline{2-3}
+	&  & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{500 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+
+
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-S0}& \multicolumn{2}{l|}{Gestionar suscriptores}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-S1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá a los suscriptores darse de alta, modificación y baja de sus propios datos.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El suscriptor estará autenticado en el sistema para la baja o modificación de sus datos.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{7}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Entra en la sección de autorización, alta nuevo suscriptor .\\  \cline{2-3}
+	& P1-bis & Entra en la sección de autorización, se autentica el suscriptor.\\  \cline{2-3}		
+	& P2 & Aportará los datos necesarios.\\  \hline
+	& P3 & Selecciona el tipo de suscripción. \\ \hline
+	& P4 & Realiza la acción (alta, baja o modificación) y la guarda. \\ \hline 
+	& P5 & Contratar secciones-período y realizar pago. \\  \hline
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Tenemos al suscriptor dado de alta/baja o se han modificados sus datos.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P2 & Si el usuario existe dará un error, ya dado de alta previamente.\\ \hline
+	& P4 & Si repite una sección el sistema no se lo permitirá.\\ \cline{2-3}
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{1000 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Al realizar la acción de alta se producirá la petición del pago de las secciones contratadas. La baja no elimina 
+al usuario del SI solo lo pone como no activo.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-S1}& \multicolumn{2}{l|}{Pago seguro}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-S1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá a los suscriptores pagar las suscripción de un modo seguro.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El suscriptor deberá estar autenticado en el sistema.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{6}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Entra en la sección de pago seguro.\\  \cline{2-3}
+	& P2 & Introducir datos de pago.\\  \hline
+	& P3 & Comprobar datos de pago.\\  \hline
+	& P4 & Realizar pago. \\ \hline
+	& P5 & Mostrar confirmación e impresión de recibo. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Alta de suscripciones confirmada tras el pago.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P4 & Error al comprobar los datos vuelta a P2.\\ \cline{2-3}
+	&  & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{100 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Si el pago se realiza mediante cargo en cuenta corriente o tarjeta, el SI comprobará la entrada
+																correcta de los datos (dígito de control, caducidad, etc.).}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-SEC0}& \multicolumn{2}{l|}{Gestionar secciones}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-SEC1,RD-A1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá al editor crear, modificar o eliminar las secciones.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El editor deberá estar autenticado en el sistema. Y para modificar o eliminar deberá existir 
+																 en el SI.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{6}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Entra en la sección del editor.\\  \cline{2-3}
+	& P2 & Va a gestión de secciones.\\  \hline
+	& P3 & Realizar tarea.\\  \hline
+	& P4 & Confirmar tarea. \\ \hline
+	& P5 & Mostrar confirmación y realizar cambios. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Alta de suscripciones confirmada tras el pago.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P3 & No permitirá borrar ni modificar secciones ya utilizadas en alguna edición.\\ \cline{2-3}
+	&  & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{100 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-R0}& \multicolumn{2}{l|}{Creación de artículos}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-SEC1,RD-A1,RD-ED1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá al redactor crear, modificar o eliminar artículos.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El redactor deberá estar autenticado en el sistema. Y para modificar o eliminar deberá existir 
+																 el artículo en el SI.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{6}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Entra en la sección del redactor.\\  \cline{2-3}
+	& P2 & Va a gestión de artículos.\\  \hline
+	& P3 & Realizar tarea.\\  \hline
+	& P4 & Confirmar tarea. \\ \hline
+	& P5 & Mostrar confirmación y realizar cambios. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Alta, bajo o modificación confirmada.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P3 & No permitirá borrar ni modificar noticias si ya han sido utilizadas en alguna edición. El editor deberá autorizar este cambio.\\ \cline{2-3}
+	&  & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{100 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{La creación del artículo, supondrá una serie de requisitos propios de la estructura de
+																toda noticia. Además proporcionará herramientas típicas de edición de texto.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-R1}& \multicolumn{2}{l|}{Enviar artículo para publicación}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-A1,RD-SEC1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá al redactor enviar el artículo al editor para publicarlo.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El redactor deberá estar autenticado en el sistema. EL artículo deberá
+																existir en el SI.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{4}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Seleccionar artículo.\\  \cline{2-3}
+	& P2 & Marcar enviar a editor.\\  \hline
+	& P3 & Mostrar confirmación. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Artículo enviado al editor.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& & \\ \cline{2-3}
+	& & \\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{100 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{El SI enviará un correo al redactor tras la publicación de su artículo con la fecha de la edición. Además, le aparecerá en su listado de noticias una marca de publicación.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RF-ED0}& \multicolumn{2}{l|}{Gestionar edición}\\ \hline
+	\scriptsize \textbf{VERSIÓN}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RD-SEC1,RD-ED1,RD-A1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema permitirá al editor crear o modificar la edición.}\\ \hline
+	\scriptsize \textbf{PRECONDICIÓN} &\multicolumn{2}{p{10cm}|}{El editor deberá estar autenticado en el sistema.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{4}{*}[15pt]{\scriptsize \textbf{SECUENCIA NORMAL}}  & \scriptsize \textbf{PASO} & \scriptsize \textbf{ACCIÓN}\\ \cline{2-3}
+	& P1 & Seleccionar fecha de edición.\\  \cline{2-3}
+	& P2 & Seleccionar artículos.\\  \hline
+	& P3 & Mostrar confirmación. \\ \hline 
+	& P4 & Publicar web. \\ \hline 
+	\scriptsize \textbf{POST-CONDICIÓN} & \multicolumn{2}{p{10cm}|}{Edición terminada y web publicada.}\\ \hline
+	\rowcolor[gray]{0.9} \multirow{3}{*}[15pt]{\scriptsize \textbf{EXCEPCIONES}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\  \cline{2-3}
+	& P2 & Modificación: permitirá cambiar los artículos seleccionados previamente.\\ \cline{2-3}
+	& P4 & El Si dará la opción de publicar web a ``posteriori'', su fuera necesario.\\ \hline
+	\scriptsize \textbf{FRECUENCIA ESPERADA} & \multicolumn{2}{p{10cm}|}{2 veces/día}\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{El SI enviará un correo a los redactor tras la publicación de sus artículos con la fecha de la edición.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+
+
+
+%************************************
+\subsection{Requisitos de datos}
+%************************************
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-E1}& \multicolumn{2}{l|}{Editor}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-G0,RF-G1,RF-G2,RF-SEC0, RF-R0, RF-ED0, RD-E1,RD-R1, RD-S1 }\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente editor}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{Nombre, dirección, teléfono, email, nombre de usuario, contraseña, permisos, preferencias visualización}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 1 & 1\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-R1}& \multicolumn{2}{l|}{Redactor}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-G0, RG-G1, RF-G2, RF-R0, RF-R1, RD-R1, RD-A1, RD-SEC1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente a los redactores}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{Nombre, dirección, teléfono, email, nombre de usuario, contraseña, permisos}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 50 & 100\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-S1}& \multicolumn{2}{l|}{Suscriptor}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-G0, RF-G2, RF-S0, RF-S1, RD-S1, RD-A1, RD-ED1, RD-SEC1}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente a los suscriptores}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{Nombre, dirección, teléfono, email, nombre de usuario, contraseña, permisos, forma de pago, fecha de alta suscripción, fecha fin suscripción, secciones suscritas.}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10000 & 30000\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Existirá un tipo de suscriptor el cual no puede acceder a ninguna sección ya que será 
+	el visitante sin autenticar en la aplicación, que tendrá permisos para poder ver la primera plana y el título y entradilla de los artículos}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-A1}& \multicolumn{2}{l|}{Artículo / Noticia}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-G2, RF-R0, RF-R1, RF-SEC0}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente a los artículos}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{titular, lid o entradilla, el cuerpo, imágenes, links, vídeo, fecha, redactor, sección, tipo}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10000 & 30000\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{Mediante el tipo podemos considerar a parte del artículo normal , el artículo publicitario el cual llevará
+																asociada una suscripción pero por parte de los anunciantes con su cuota pertinente.}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-ED1}& \multicolumn{2}{l|}{Edición}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-ED0}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente a las ediciones}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{Identificador, fecha, secciones y artículos  }  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 100 & 1000\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+\begin{center}
+	\begin{tabular}{|>{\columncolor[gray]{0.9}}p{5cm}|p{5cm}|p{5cm}|}
+	\hline
+	\textbf{RD-SEC1}& \multicolumn{2}{l|}{Sección}\\ \hline
+	\scriptsize \textbf{VERSION}& \multicolumn{2}{l|}{V1 19/11/2007 }\\ \hline
+	\scriptsize \textbf{AUTOR} & \multicolumn{2}{l|}{Iván Fuentes Sánchez} \\ \hline
+	\scriptsize \textbf{FUENTES} & \multicolumn{2}{p{10cm}|}{}\\ \hline
+	\scriptsize \textbf{REQUISITOS ASOCIADOS} & \multicolumn{2}{p{10cm}|}{RF-SEC0}\\ \hline
+	\scriptsize \textbf{DESCRIPCIÓN} & \multicolumn{2}{p{10cm}|}{El sistema ha de almacenar información correspondiente a las secciones}\\ \hline
+	\scriptsize \textbf{DATOS ESPECÍFICOS} &\multicolumn{2}{p{10cm}|}{Identificador, nombre, precio para suscripción, artículos de que se compone, fecha creación}  \\ \hline
+	\rowcolor[gray]{0.9}\multirow{2}{*}[5pt]{\scriptsize \textbf{TIEMPO DE VIDA}}  & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 10 años & $\infty$\\  \hline
+	\rowcolor[gray]{0.9} \multirow{2}{*}[5pt]{\scriptsize \textbf{OCURRENCIAS SIMULTÁNEAS}} & \scriptsize \textbf{MEDIO} & \scriptsize \textbf{MÁXIMO}\\ \cline{2-3}
+	& 1 & 2\\ \hline
+	\scriptsize \textbf{IMPORTANCIA} & \multicolumn{2}{p{10cm}|}{IMPRESCINDIBLE}\\ \hline
+	\scriptsize \textbf{ESTABILIDAD} & \multicolumn{2}{p{10cm}|}{ALTA}\\ \hline
+	\scriptsize \textbf{COMENTARIOS}& \multicolumn{2}{p{10cm}|}{}\\ 
+	\hline
+	\end{tabular}
+\end{center}
+
+%************************************
+\subsection{Requisitos  tecnológicos}
+%Tecnología a emplear para desarrollar el sistema
+%************************************
+A partir de la información obtenida en los apartados anteriores, y teniendo en
+cuenta los objetivos identificados y el resto de los requisitos,
+aquí se deben identificar los requisitos no funcionales ni de datos, normalmente 
+de carácter técnico o legal. Hemos considerado los siguientes:
+
+\begin{itemize}
+\item{ {\bf Requisitos plataforma servidor: } Después de revisar varios alojamientos web, se ha seleccionado el de la empresa 
+PIENSASOLUTIONS. Esta empresa ofrece el producto Advanced a un precio competitivo, 
+y con unas características muy apropiadas para nuestra aplicación:
+	\begin{itemize}
+		 \item 70 cuentas de correo POP3 de 50 MB cada una
+		 \item 140 cuentas de correo redirigido
+		 \item 10 listas de correo
+		 \item 500 MB de espacio en disco  y bases de datos
+		 \item CGI-BIN propio, PHP, Perl, Python y SSI (Server Side Include)
+		 \item Webmail
+		 \item Transferencia ilimitada
+	\end{itemize}
+}
+\item{ {\bf Entorno de desarrollo:}
+El sistema deberá desarrollarse con Php 4/5 como lenguaje de programación de páginas dinámicas y funcionará
+en un servidor web Apache, 
+en combinación con XHTML. El entorno que utilizaremos será la plataforma Eclipse PDT Project 
+ya es software libre y tiene gran cantidad de plugins y extensiones enfocados a la programación
+con Php y características como pueden ser el resaltado de sintaxis , el control de versiones con
+Subversion, asistentes, etc. El sistema operativo utilizado será Linux en su distribución Ubuntu
+v7.10 basada en Debian. 
+La documentación y toda la memoria se realizará utilizando \TeX{} y \LaTeX{} con ayuda del entorno
+integrado Kile v1.9.3 y se obtendrá como resultado los archivos en formato de documento portátil
+(PDF).
+Para la realización de la memoria se ha utilizado también el sistema operativo Windows Xp. 
+Donde se han usado las herramientas, Visible Analyst v7.5 (CASE) para el DFD y MS Project 2003, 
+para el diagrama de Gantt y los presupuestos.}
+
+\item{ {\bf Portabilidad:}La aplicación deberá funcionar en cualquier sistema 
+operativo que soporte un navegador compatible con HTML 4 según las recomendaciones del 
+Consorcio World Wide Web [W3C] por ello el código estará totalmente validado mediante la 
+herramienta que proporciona el Consorcio \cite{validator}.}
+\item{ {\bf Accesibilidad:} El SI deberá seguir las pautas que marca la WAI (Web Accessibility 
+Initiative), que son normas "de facto" aceptadas universalmente. En función de dichas pautas y de
+los niveles de prioridad establecidos por ellas,existen tres niveles de conformidad de los sitios web:
+\begin{itemize}
+ \item Nivel de conformidad A: Se satisfacen los puntos de verificación de prioridad 1,
+	establecidos por la WAI, es decir, aquellos que, de no cumplirse, imposibilitarían el
+	acceso a la información de ciertos grupos de usuarios.
+ \item Nivel de conformidad AA: Además de los de prioridad 1, se satisfacen los puntos de
+	verificación de prioridad 2, establecidos por la WAI, es decir, aquellos que, de no
+	cumplirse, harían muy difícil el acceso a la información para ciertos grupos de usuarios.
+ \item Nivel de conformidad AAA: Además de los de prioridad 1 y 2, se satisfacen los puntos
+	de verificación de prioridad 3, establecidos por la WAI, es decir, aquellos que, de no
+	cumplirse producirían ciertas dificultades para acceder a la información para algunos
+	usuarios. 
+\end{itemize}
+}
+
+\end{itemize}
+
+%----------------------------------
+\section{Estimación de costes y planificación temporal}
+%----------------------------------
+
+
+%************************************
+\subsection{Estimación temporal}
+%************************************
+La fecha de comienzo es el día 14 de Noviembre de 2007 con una fecha de finalización para el día 19
+de Diciembre de 2007. Esta fecha es orientativa ya que se puede dar cualquier contratiempo y deberíamos
+actualizarla.
+Se presentan a continuación dos tipos de planificaciones temporales, una para el supuesto cliente y
+la otra bien diferente, la académica. 
+En la del cliente, la jornada laboral se determina se forma de las 4 horas diarias y 20
+horas semanales trabajadas, respetando los festivos según el calendario laboral español.
+Y en la académica, se han considerado los festivos y fechas de exámenes según el calendario
+académico del curso 2007-2008. Las horas trabajadas semanalmente son las misma que la estimación del 
+cliente.
+
+\begin{table}[H]
+\begin{center}
+\begin{tabular}{|l|r|} \hline
+ Estudio inicial & 10\\  \hline
+ Análisis de requisitos & 46\\  \hline
+ Análisis del sistema & 39\\  \hline
+ Diseño del sistema & 45\\  \hline
+ Codificación  & 56\\  \hline
+ Puesta en marcha  & 10\\  \hline
+{\bf Total} & 206\\  \hline
+\end{tabular}
+\vspace{-0.1cm} %Espacio vertical negativo para pegar mas el caption de la figura a la propia figura
+\caption{Horas dedicadas al desarrollo del proyecto.}
+\label{tabla:horas}
+\end{center}
+\end{table}
+
+
+
+%************************************
+\subsection{Estimación económica}
+%************************************
+Aquí se realiza un presupuesto único, donde se relacionan las horas trabajadas, las 
+licencias necesarias y otros gastos. No vamos a considerar la adquisición de ningún hardware
+ya que el periódico ya dispone de terminales con conexión a Internet y en las cuales funcionan 
+navegadores como Firefox o IE 7.
+\newline
+Las licencias únicamente son de aplicación a los programas que se ha utilizado bajo Windows
+ya que en los usados con Linux no existen estos cánones. 
+Habitualmente en la gestión contable de las licencias de software se amortizan en un período
+de tres años por lo que se ha dividido el coste total por los tres años y se le ha aplicado el 15\%
+del mismo para este proyecto.
+\begin{table}[H] 
+\begin{center}
+\begin{tabular}{|l|r|} \hline
+{\bf Programas} & {\bf Precio}\\  \hline
+Windows XP Home Edition & \EUR{279} \\ 
+Visible Analyst & \EUR{2.000} \\ 
+MS Project 2003 & \EUR{1.000} \\ \hline
+Suma total & \EUR{3279}\\  \hline
+Amortización anual (3 años) & \EUR{1.093}\\  \hline
+{\bf A cargar en proyecto (15\% Amortización)} & \EUR{163.95}\\  \hline
+\end{tabular}
+\caption{Precios licencias software.}
+\end{center}
+\end{table}
+
+Para la estimación de las horas trabajadas, se ha dividido cada tipo de tarea por su naturaleza
+y con precios diferentes por hora aunque únicamente se dispone de un ingeniero, que realiza 
+todas la tareas relatadas en el proyecto.
+
+\begin{table}[H] 
+\begin{center}
+\begin{tabular}{|l|r|} \hline
+Estudio inicial del proyecto (EIP) & \EUR{14}/hora  \\ \hline
+Análisis & \EUR{16}/hora  \\ \hline
+Diseño & \EUR{11}/hora  \\ \hline
+Codificación y Puesta en marcha (CYPM)& \EUR{9}/hora  \\ \hline
+Documentación & \EUR{8}/hora  \\ \hline
+\end{tabular}
+\caption{Precios de las tareas por hora.}
+\end{center}
+\end{table}
+
+También debemos considerar los gastos estructurales y la seguridad social que debemos pagar por 
+nuestra condición de autónomos (esta claro que esta suposición no sería aplicable en la actualidad
+ya que solo somos estudiantes). 
+\begin{table}[H] 
+	\begin{center}
+	\begin{tabular}{|l|r|} \hline
+	Seguridad social & \EUR{180}  \\ \hline
+	Gastos estructurales (internet, teléfono, electricidad, etc.) & \EUR{150}  \\ \hline
+	Total & \EUR{330} \\ \hline
+	Coste por hora & \EUR{2,10} \\ \hline
+	\end{tabular}
+	\caption{Otros gastos}
+	\end{center}
+\end{table}
+Mediante las tres variables anteriores (licencias, horas y otros gastos) y el precio de 
+alojamiento de la web y el dominio, obtendremos el precio final
+del proyecto:
+\begin{table}[H] 
+\begin{center}
+\begin{tabular}{|l|r|} \hline
+Licencias & \EUR{163.95}  \\ \hline
+Horas & \EUR{2.473,00}  \\ \hline
+Costes por hora & \EUR{432.60} \\ \hline
+Alojamiento web y dominio (1 año) & \EUR{200} \\ \hline
+{\bf Total} & {\color{red} \EUR{3269.55}} \\ \hline
+\end{tabular}
+\caption{Precio final sin impuestos}
+\end{center}
+\end{table}
+
+%************************************
+\subsection{Planificación temporal del proyecto profesional.}
+%************************************
+En este apartado podemos observar el resultado de MS Project que es la planificación temporal
+con caracter profesional. En la figura \ref{targantprof} esta vemos la relación de tareas (con sus
+predecesoras, duración en horas, costos \ldots.) y en la figura \ref{gantprof} tenemos el Gantt 
+propiamente dicho.
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{ganttcliente}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Tareas Gantt profesional]{\small Relacion tareas con sus propieades}     
+		\label{targantprof} 
+		\end{quote}
+	\end{center}
+\end{figure}
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{ganttclientegrafico}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Gráfico Gantt profesional]{\small Diagrama de Gantt profesional}     
+		\label{gantprof} 
+		\end{quote}
+	\end{center}
+\end{figure}
+\newpage
+%************************************
+\subsection{Planificación temporal del proyecto académico}
+%************************************
+Y en al figura \ref{gantaca}, vemos el Gantt pero desde el punto de vista académico con
+los parones necesarios para exámenes, fiestas, etc. Estará tambien sujeto a revisión ya
+ye en un principio estamos consiguiendo lapsos muy optimistas que pueden ser modificados
+por diferentes circunstacias.
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[height=495pt]{ganttacademico}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Gráfico Gantt académico]{\small Diagrama de Gantt académico}     
+		\label{gantaca} 
+		\end{quote}
+	\end{center}
+\end{figure}
+
+\newpage
+%----------------------------------
+\section{Diagrama de contexto DFD}
+%----------------------------------
+
+El objetivo del diagrama de flujo de datos (DFD) es la obtención de un modelo lógico de procesos
+que represente el sistema, con independencia de las restricciones físicas del entorno. Así se
+facilita su comprensión por los usuarios y los miembros del equipo de desarrollo.
+El sistema se divide en distintos niveles de detalle, con el objetivo de:
+\begin{itemize}
+\item{Simplificar la complejidad del sistema, representando los diferentes procesos de que consta.}
+\item{Facilitar el mantenimiento del sistema.}
+\end{itemize}
+En esta parte del proyecto solamente abordaremos el diagrama de contexto, así obtendremos una primera aproximación gráfica de lo que será el análisis del sistema y por supuesto, el modelo de procesos, como se muestra en la figura \ref{fig:DFD01}.
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{dfd0}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Diagrama de contexto]{\small Primer nivel o diagrama de contexto del sistema de Gestión del periódico en línea.}     
+		\label{fig:DFD01} 
+		\end{quote}
+	\end{center}
+\end{figure}
+
+\newpage
+\begin{thebibliography}{10}
+\bibitem{Sommerville} Sommerville, I., 2005. Ingeniería de software (7ª edición)
+\bibitem{metrica} Métrica v3 \\ \url{http://www.csi.map.es/csi/metrica3/}
+\bibitem{w3c} W3C Accesibility \\ \url{http://www.w3c.es/Traducciones/es/WAI/intro/accessibility}
+\bibitem{cermi} Cermi, Comité Español de Representantes de Personas con Discapacidad \\ \url{http://www.cermi.es}
+\bibitem{taw} Test de accesibilidad web \\ \url{http://www.tawdis.net/taw3/cms/es}
+\bibitem{validator} W3C Markup Validation Service \\ \url{http://validator.w3c.org}
+\bibitem{apuntes} Cristina Campos, Reyes Grangel y Vicente Verde. Apuntes d'Enginyeria del Programari de gestió I (IG16)
+\bibitem{wikipedia} Wikipedia \\ \url{http://es.wikipedia.org/wiki/Portada}
+\end{thebibliography}
+\printindex
+%-------------
+\end{document}
+%-------------

@@ -1,0 +1,13 @@
+if ComprobarSesion("Editor")= Verdadero then 
+	Podrá dar de alta a los redactores
+else if ComprobarUsuario(Usuario) = Falso then
+	Pedir datos suscriptor y suscripciones
+	Si todo correto Dar de alta suscriptor 
+	sino Error en el proceso de suscipcion
+end if
+
+Solamente el editor es el que previa petición en la sección 
+trabajo con nosotros del la portada, puede dar de alta a los
+redactores. 
+Este proceso lo da de alta con un login y contraseña que
+después el redactor puede modificar.

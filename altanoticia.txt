@@ -1,0 +1,16 @@
+if ComprobarSesion("Redactor") = Verdadero then 
+	if nueva = true then
+		Pedir datos noticia nueva
+		if ComprobarNoticia(noticia)=correcta then
+			asignar id noticia
+			guardar noticia
+			guardar galeria
+		else
+			Error
+	end if	
+else 
+	Error
+end if
+
+
+Solo los editores puede dar de alta noticias.

@@ -1,0 +1,18 @@
+\select@language {spanish}
+\contentsline {section}{\numberline {1}Introducci\'on}{3}{section.1}
+\contentsline {section}{\numberline {2}Diagrama de contexto (DFD de nivel O)}{4}{section.2}
+\contentsline {section}{\numberline {3}Diagrama Entidad-Relaci\'on}{4}{section.3}
+\contentsline {section}{\numberline {4}Dise\~no l\'ogico de la base de datos}{4}{section.4}
+\contentsline {section}{\numberline {5}Dise\~no f\IeC {\'\i }sico de la base de datos}{6}{section.5}
+\contentsline {section}{\numberline {6}Dise\~no de los interfaces de usuario}{13}{section.6}
+\contentsline {subsection}{\numberline {6.1}Dise\~no de pantallas}{13}{subsection.6.1}
+\contentsline {subsection}{\numberline {6.2}Dise\~no de informes}{26}{subsection.6.2}
+\contentsline {section}{\numberline {7}Dise\~no de procesos}{27}{section.7}
+\contentsline {subsection}{\numberline {7.1}M\'odulos}{28}{subsection.7.1}
+\contentsline {subsubsection}{\numberline {7.1.1}Login}{28}{subsubsection.7.1.1}
+\contentsline {subsubsection}{\numberline {7.1.2}Portada}{28}{subsubsection.7.1.2}
+\contentsline {subsubsection}{\numberline {7.1.3}Altas Datos usuarios}{29}{subsubsection.7.1.3}
+\contentsline {subsubsection}{\numberline {7.1.4}Modificaci\'on de usuarios}{30}{subsubsection.7.1.4}
+\contentsline {subsubsection}{\numberline {7.1.5}Baja de usuarios}{30}{subsubsection.7.1.5}
+\contentsline {subsubsection}{\numberline {7.1.6}Alta de noticia}{31}{subsubsection.7.1.6}
+\contentsline {subsubsection}{\numberline {7.1.7}Baja de noticia}{32}{subsubsection.7.1.7}

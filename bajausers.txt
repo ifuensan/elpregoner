@@ -1,0 +1,14 @@
+if ComprobarSesion("Editor") = Verdadero then 
+	BuscarUsuario(usuario.login) 
+	if no es baja(usuario)
+		si es el propio usuario then 
+			Pedir confirmacion si acepta entonces
+				Poner fecha de baja en el campo baja.
+			sino 
+				Error
+		sino
+			Error
+	end if
+end if
+
+Solo el editor puede dar de baja usuarios.

@@ -1,0 +1,12 @@
+Si ComprobarUsuario(Login, contraseña)= Verdadero then
+	switch((CompruebaTipoUsuario(login))
+		case Editor:
+			ir a menu editor
+		case Redactor:
+			ir a menu editor
+		case Suscriptor:
+			ir a menu suscriptor
+		else
+			ir a menu publicista
+else
+	MostrarError(tipoerror)

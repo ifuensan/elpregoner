@@ -1,0 +1,41 @@
+
+          login
+Editor -----------> Usuario   No nulos, Restringir, Restringir
+
+             login
+Redactor -------------> Usuario No nulos, Restringir, Restringir
+
+          idTipoRedactor
+Redactor -----------------> tipoRedactor No nulos, Restringir, Restringir
+
+Si se elimina una tupla de la tabla tipoRedactor la información sobre los 
+redactores no se eliminará, pero el atributo idtipoRedactor pasará a ser 
+nulo.
+
+
+               login
+Suscriptor -------------> Usuario No nulos, Restringir, Restringir
+
+
+            idRedactor
+Noticia ----------------> Redactor Acepta Nulos*, Restringir, Propagar
+
+            idSeccion
+Noticia ----------------> Sección   No nulos, Restringir, Restringir
+
+            idEditor
+Noticia ----------------> Editor     Acepta Nulos*, Restringir, Propagar
+
+            idEdicion
+Noticia ----------------> Edición Acepta Nulos, Anular, Propagar
+
+            idAdjuntos
+Noticia ----------------> Adjuntos Acepta nulos, Anular, Restringir
+
+	
+	    idGaleria	
+Adjuntos ----------------> Galeria No nulos, Restringir, Restringir
+
+	    idMultimedia	
+Adjuntos ----------------> Multimedia No nulos, Restringir, Restringir
+

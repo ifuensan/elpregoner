@@ -1,0 +1,15 @@
+If UsuarioRegistrado(Usuario) then 
+	Inlcuir nombre de usuario y en portada
+else
+	Dar opcion para registrarse o identificarse
+end if
+
+
+if UsuarioRegistrado(Usuario) then
+	Incluir links a noticias completas en portadas
+else
+	Links a pantalla registro de usuario nuevo en todas las
+	noticias de la portada.
+end if
+
+MostrarNoticias(Ultimaedición, links)

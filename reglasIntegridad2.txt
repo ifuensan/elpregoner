@@ -1,0 +1,19 @@
+
+             login
+Publicista -----------> Usuario   No nulos, Restringir, Restringir
+
+              idNoticia
+Comentarios ------------> Noticia   No nulos, Restringir, Restringir
+
+	      idUsuario
+Comentarios ------------> Login   No nulos, Restringir, Restringir
+
+
+	     idSuscriptor
+Suscripcion -------------> Suscriptor  No nulos, Restringir, Restringir
+
+              idSuscriptor
+LineaSuscrip.-------------> Suscripcion  No nulos, Restringir, Restringir
+	
+	     idSuscripcion
+LineaSuscrip.-------------> Suscripcion  No nulos, Restringir, Restringir

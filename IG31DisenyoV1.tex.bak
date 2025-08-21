@@ -1,0 +1,831 @@
+\documentclass[a4paper,11pt,spanish,twoside]{article} 
+%%\usepackage[a4paper,top=10cm,left=3cm,right=2cm]{geometry}
+\parindent       0.7 cm   % indentació principio de párrafo
+\parskip           1 ex   % espacio vertical extra antes de párrafo
+\usepackage{pslatex} %%font = {bookman | newcent | palatino | times |pslatex}
+\usepackage{indentfirst}
+\usepackage[latin1]{inputenc}   %% o bien 
+%%\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[pdftex]{graphics}
+\usepackage{fullpage}
+%\usepackage{palatino}          % Usar tipo Times-Roman
+%\usepackage[T1]{fontenc}    % Usar la codificación T1
+%\pagestyle{headings}
+\usepackage{makeidx} %crear indices
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{titlesec}     % para 
+\usepackage{hyperref}     % poner enlaces en pdf
+\usepackage{graphicx} % los graficos
+\usepackage[right]{eurosym} %% los euros a la derecha \euro{} \EUR{14.30}
+\usepackage{color} % los colores 
+\usepackage{float} % para lo de flotar las tablas
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{fullpage}
+\usepackage{qtree}
+%\usepackage{glossary}
+%%% cambiar el formato de los titulos de los capitulos
+\titleformat{\chapter}[display]
+{\normalfont\LARGE\filcenter}   %% cambiar tipo letra \sffamily
+{\titlerule[0.5pt]% 1pt
+ \vspace{0.5pt}%1pt
+ \titlerule
+ \vspace{1pc}%1pc
+ \LARGE\MakeUppercase{\chaptertitlename} \thechapter}
+{1pc} %1pc
+{\titlerule
+ \vspace{-1pc}%1pc
+ \Huge}
+
+%%\makeglossary
+\makeindex
+\hyphenation{piensa-solutions}
+\hyphenation{elpregoner}
+%---------------
+\begin{document}
+%---------------
+\renewcommand{\tablename}{Tabla}
+
+
+\title{\vspace{-5pc}IG31. Proyectos Informáticos de Gestión\\ Diseño (Periódico en Línea) \\ elPregoner.net}
+%%\author{{Realizado por \\ Iván Fuentes Sánchez} \\ {\small \em Universitat Jaume I}}
+\author{ {\sl Iván Fuentes Sánchez}\\ %% 
+{\small \em Universitat Jaume I - Escola Superior de Tecnologia i Ciències Experimentals} \\
+{\small Tutor: \em Ramón Alberto, Mollineda Cárdenas}
+}
+%%ESTO PARA BOOK \frontmatter % Incluye: título, prólogo, índices
+\maketitle
+\tableofcontents
+\listoffigures 
+%%\printglossary
+%%ESTO PARA BOOK \mainmatter
+
+%----------CAPITULO----------------
+%%\chapter{Propuesta Técnica} %%ESTO PARA BOOK 
+%----------CAPITULO----------------
+
+\newpage
+%----------------------------------
+\section{Introducción} 
+%----------------------------------
+El objetivo de esta fase es adaptar la visión lógica del sistema a las tareas propias
+de la programación.
+El diseño físico comporta la especificación física de los procesos, como y en que formato
+se ha de guardar físicamente la información de salida, de que manera se han de introducir
+los datos que necesitan los procesos diseñados, sobre que equipos se han de implementar estos
+procesos, el almacenamiento de los datos y los formatos exactos de los informes \cite{apuntes}.
+La primera tarea a desarrollar será adaptar el diagrama de contexto a nuevos 
+cambios que hemos observado al conocer mejor el sistema.
+Seguidamente abordaremos el diagrama entidad-relación, para ya pasar a al diseño lógico
+y físico de la base de datos.
+Tras esto abordaré el diseño interfaces, pantallas e informes. La interfaz de usuario es el mecanismo mediante
+el cual se establece un dialogo entre el sistema y las personas. Por esto se tendrá en consideración las 
+características humanas generales y además  se adaptará el periódico a las recomendaciones 
+marcadas por la W3C \cite{w3c} y el Termi \cite{cermi} para personas con discapacidades visuales.
+Y por último una especificación detallada de los procesos más significativos que se utilizan 
+en la aplicación. Para desarrollar correctamente el diseño de procesos hay que tener en cuenta el entorno
+que está disponible o las posibilidades de crear un entorno más adecuado. Hay que considerar la forma en la que
+se van ejecutar estos procesos a la hora de diseñarlos.
+%----------------------------------
+\newpage
+%----------------------------------------------
+\section{Diagrama de contexto (DFD de nivel O)} 
+%----------------------------------------------
+He modificado el diagrama de contexto añadiendo una nueva entidad que es
+PUBLICISTA, ya que la publicidad será introducida por la empresa o empresas encargas de
+este menester. Podrán seleccionar el formato de anuncio que cubra sus necesidades.
+Gestionarán sus anuncios y el orden donde aparecerán en la columna destinada al efecto 
+en el periódico.
+
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=\textwidth]{dfd0}
+		\begin{quote} %para que no coja el ancho de la pagina
+		\caption[Diagrama de contexto]{\small Primer nivel o diagrama de contexto del sistema de Gestión del periódico en línea.}     
+		\label{fig:DFD0} 
+		\end{quote}
+	\end{center}
+\end{figure}
+
+
+%----------------------------------
+\section{Diagrama Entidad-Relación}
+%----------------------------------
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Reglas de las tablas anteriores]{entidadrelacion.png}
+%----------------------------------
+\section{Diseño lógico de la base de datos}
+%----------------------------------
+\begin{itemize}
+	\item{Editor ( \underline{idEditor}, sueldo, {\it login})}
+	\item{Redactor (\underline{idRedactor}, sueldo, pseudónimo, idAgencia, {\it login}, {\it idTipoRedactor})}
+	\item{tipoRedactor(\underline{idTipoRedactor}, descripcion)}
+	\item{Suscriptor (\underline{idSuscriptor}, fnacimiento, {\it login})}
+	\item{Usuario (\underline{login}, password, alta, baja, nombre, apellido1, apellido2, dirección, población, provincia, cp, país, telf1, telf2, fax, cuentaBancaria)}
+	\item{Sección (\underline{idSeccion}, descripcion, precioMes)}
+	\item{Noticia( \underline{idNoticia}, titulo, subtitulo, lead, cuerpo, fecha, población, {\it idRedactor}, {\it idSeccion}, {\it idEditor}, {\it idEdicion}, {\it idAdjuntos})}
+	\item{Galería( \underline{idGaleria}, descripcion)}
+	\item{Multimedia( \underline{idMultimedia}, descripcion, ruta, )}
+	\item{Adjuntos(\underline{idGaleria,idMultimedia})}
+\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Reglas de las tablas anteriores]{reglasIntegridad.txt}
+
+
+
+\begin{itemize}
+	\item{Publicista( \underline{idPublicista}, empresa, {\it login} )}
+	\item{Publicidad( \underline{idPublicidad}, precio, {\it idPublicista, idTipoPub, idFrecuen})}
+	\item{Comentarios( \underline{idNoticia,FechaLarga}, textocoment, {\it login})}
+	\item{Seccion( \underline{idSeccion}, descripcion, baja)}
+	\item{Suscripcion( \underline{idSuscripcion,idSuscriptor}, fecha, )}
+	\item{LineaSuscripcion( \underline{idSuscripcion,idSuscriptor, idSección}, importe, periodo)}
+	\item{TipoPublicidad( \underline{idTipoPub}, descripcion, tamanyo)}
+	\item{Frecuencia( \underline{idFrecuen}, descripcion)}
+\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Reglas de las tablas anteriores]{reglasIntegridad2.txt}
+
+\newpage
+%----------------------------------
+\section{Diseño físico de la base de datos}
+%----------------------------------
+He basado la implementación física de la base de datos en MySql, ya que proporciona gran velocidad,
+robustez y facilidad de manejo. Además existe una amplia comunidad dedicada a la cooperación entre usuarios
+ya que es software libre.
+El motor empleado es InnoDB que proporciona una almacenamiento transaccional, permite capacidades COMMIT,
+rollback y recuperación de fallos. Realiza bloqueos a nivel de fila y también proporciona funciones de lectura 
+consistente sin bloqueo al estilo Oracle en los SELECT. Todas estas características aumentan el rendimiento
+y la capacidad de gestionar múltiples usuarios simultáneos, cosa que necesitamos en nuestro periódico.
+
+\begin{figure}[H]
+\centering
+\includegraphics[totalheight=0.75\textheight]{modelo1.png}
+\caption[Modelo físico de la base de datos]
+{Modelo físico de la base datos.}\label{fisico}
+\end{figure}
+
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+               numbers=left, 
+               label=Sentencias de creación de las tablas]{creates_mysql.sql}
+%----------------------------------
+\section{Diseño de los interfaces de usuario}
+%----------------------------------
+
+%----------------------------------
+\subsection{Diseño de pantallas}
+%----------------------------------
+Primero voy a definir la estructura general del periódico. Existen cuatro divisiones que
+podemos observar claramente al ver la imagen de la portada (ver figura \ref{portada}):
+\begin{itemize}
+\item Parte superior: Aloja el logotipo del periódico, el menú de secciones, el link para registrarse 
+y el necesario para identificarse. Además de la fecha de la edición.el link para 
+\item Contenedor: Ocupa la parte izquierda central del periódico,es donde aparecerán 
+dispuestas la noticias. Generalmente será una primera noticia (titular) con fotografías, 
+seguida de seis noticias con la fotografía reducida y por ultimo una ordenación por 
+secciones de máximo cuatro noticias por cada una, pero solamente aparecerá el titular.
+Todas estos resúmenes de noticias tendrán su link a artículo completo, que se podrá acceder
+si se está identificado en el periódico.
+\item Publicidad: Tiene reservada la parte derecha central de la pantalla y como su nombre
+indica solamente aparecerán anuncios. Esta parte solo aparecerá los suscriptores y visitantes
+no identificados, así como en el modo vista del periódico que tiene el redactor.
+\item Parte inferior: Contiene el logo y diversos links (a las secciones, a las opiniones 
+por redactor, trabajo, cuestiones legales, licencias, etc.)
+\end{itemize}
+
+También debo aclarar antes comenzar a detallar cada pantalla, las distintas vistas de las noticias
+que podemos tener:
+
+\begin {itemize}
+\item Mediana: Noticia resumida. Solo aparece titulo, subtitulo, lead, imagen reducida y link a noticia completa.
+\item Tit. portada: Es la primera noticia con que se abre el periódico, contiene los mismo datos que la 
+noticia mediana pero las imagen son tres veces el tamaño de la reducida.
+\item Completa: Noticia completa con titulo, subtitulo, cuerpo, población, galería 
+\item Tit. Enlace: Su utiliza el título a modo de enlace a la noticia completa.
+\end{itemize}
+
+
+
+
+\begin{itemize}
+\item{Página principal (ver figura \ref{portada}):}
+	\begin{itemize}
+		\item{{\bf Nombre:}Página principal pública/identificado.}
+		\item{{\bf Título:} elPregoner.net}
+		\item{{\bf Tipo:} Pantalla principal del periódico. Entrada y salida de datos.}
+		\item{{\bf Usuarios: }Todos los usuarios.}
+		\item{{\bf Se accede a:}Todo el periódico.}
+		\item{{\bf Se accede desde:} Al presionar el botón inicio o al poner la url en el navegador.}
+		\item{{\bf Descripción:} Es la pantalla de inicio al acceder al periódico, la cual solamente varia si
+					el usuario está registrado que aparecerá "Bienvenido" después su nombre y si es Editor o redactor, aparecerá su rol. 
+					Además tenemos una caja para realizar búsquedas, actualmente solo buscará en el titulo y subtitulo de la noticia.}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato \\
+			\hline
+			Fecha Edición & Fecha & 50 & día "de" mes "de" año\\
+			\hline
+			Noticias & Tipo Noticia & x & Tit. Portada\\
+			\hline
+			Noticias & Tipo Noticia & x & Mediana\\
+			\hline
+			Titulares & Tipo Titular & x & Tit. Enlace\\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}
+
+\item{Identificarse en el sistema (ver figura \ref{login}):}
+	\begin{itemize}
+		\item{{\bf Nombre:} Identificarse en el sistema.}
+		\item{{\bf Título:} Identificarse en elPregoner.net}
+		\item{{\bf Tipo:} Pagina de login. Entrada y salida de datos.}
+		\item{{\bf Usuarios: }Todos los usuarios.}
+		\item{{\bf Se accede a:} Todo el periódico dependiendo de los permisos del usuario.}
+		\item{{\bf Se accede desde:} Pagina principal}
+		\item{{\bf Descripción:} Es donde los usuarios se identifican en el sistema o se les permite 
+								recordar su contraseña en el caso que la hayan olvidado.}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato \\
+			\hline
+			Login & Fecha & 150 & email\\
+			\hline
+			Contraseña & Contraseña & x & 8 caracteres alfanuméricos\\
+			\hline
+			Recordar & checkbox& x & 1 bit\\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}
+
+
+
+\item{Noticia para suscriptores (ver figura \ref{noticia}):}
+	\begin{itemize}
+		\item{{\bf Nombre:} Noticia completa}
+		\item{{\bf Título:} El título de la noticia}
+		\item{{\bf Tipo:} Entrada y salida de datos}
+		\item{{\bf Usuarios:} Usuarios registrados y con permisos necesarios para ver la.}
+		\item{{\bf Se accede a:} Página principal identificado, Comentarios, Noticias relacionadas.}
+		\item{{\bf Se accede desde:}Página principal identificado, Login.}
+		\item{{\bf Descripción:} Es la pantalla donde se mostrarán las noticias completas que los usuarios
+					identificados en el sistema y con permisos suficientes, podrán ver. Se compone de una 
+					ruta de acceso situada al principio de la misma, la noticia completa (titulo, subtitulo, etc.)
+					, las noticias relacionadas, la galería multimedia que ocupa una columna y un menú para acceder
+					a los comentarios, enviar, imprimir o modificar el tamaño de fuente de la noticia.}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato \\
+			\hline
+			Ruta & Texto & Variable & "Inicio $>$ Economía $>...$"\\
+			\hline
+			Noticias & Tipo Noticia & x & Completa\\
+			\hline
+			Galeria & Multimedia & x & Columna \\
+			\hline
+			Titulares & Tipo Titular & x & Titular Enlace \\			
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}
+
+
+
+\item{Menú Editor (ver figuras \ref{editordatos}, \ref{editoredicion},\ref{editorsecciones},\ref{editorredactores} y \ref{editorsuscripciones}):}
+	\begin{itemize}
+		\item{{\bf Nombre:} Menú Editor}
+		\item{{\bf Título:} Menú Edición}
+		\item{{\bf Tipo:} Entrada y salida de datos}
+		\item{{\bf Usuarios:} Editor}
+		\item{{\bf Se accede a:} Página principal identificado, Comentarios, Noticias modo edición y vista, .}
+		\item{{\bf Se accede desde:} Login, desde cualquier sección siempre que se esté identificado como editor.}
+		\item{{\bf Descripción:} Se muestra varias pestañas para dividir la información según los procedimientos
+								a realizar. Vemos cinco pestañas: datos, edición, secciones, redactores y suscripciones. 
+								Desde la pestaña datos el editor gestionará sus datos personales, en edición 
+								creará, modificará o eliminará la edición. Aquí puede seleccionar las noticias que 
+								se le ofrecerán a partir de diversos filtros. En la pestaña de suscripciones, el editor
+								dispondrá de herramientas para poder extraer informes y listados referentes a los 
+								suscriptores, además dispondrá de los vencimientos próximos para poder avisar que deben
+								renovar la suscripción.
+								}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato\\
+			\hline
+			Ruta & Texto & Variable & "Inicio $>$ Economía $>...$"\\
+			\hline
+			email/login & texto  & 150 & email\\
+			\hline
+			Contraseña & contraseña & 8 & alfanumérico\\
+			\hline
+			Nombre & texto & 60 & texto \\
+			\hline
+			Apellidos & texto & 60 & texto \\
+			\hline
+			Dirección & texto & 160 & texto \\
+			\hline
+			Provincia & texto & 60 & texto \\
+			\hline
+			Población & texto & 80 & texto \\
+			\hline
+			Fecha nacimiento & Fecha & 8 & dd/mm/aaaa \\
+			\hline
+			Cuenta Banco & Cuenta & 20 & numérico \\
+			\hline
+			\hline
+			Edición & Fecha &  8& dd/mm/aaaa \\
+			\hline
+			Filtros & & & \\
+			\hline
+			Listado noticias & & & List. tabular \\
+			\hline
+			Listado edición & & & List. tabular \\
+			\hline
+			\hline
+			Listado redactores & & & List. tabular \\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}
+
+	Por motivos de tiempo, falta incluir en el menú del editor la gestión de la publicidad así como una especie
+	de panel de control donde pueda gestionar los tipos de datos que están limitados a uncombo de selección, como son:
+	\begin{itemize}
+		\item Tipos de redactores
+		\item Tipo de publicidad y sus tamaños
+		\item Formas de cobro  o pago.
+		\item Periódos de las suscripciones
+		\item Tipos de noticias.
+	\end{itemize}
+
+\item{Redacción (ver figuras \ref{redactordatos}, \ref{redactorcrearnoticia} y \ref{redactormisnoticias}):}
+	\begin{itemize}
+		\item{{\bf Nombre:} Redacción}
+		\item{{\bf Título:} Redacción}
+		\item{{\bf Tipo:} Entrada y salida de datos}
+		\item{{\bf Usuarios:} Modificar datos redactor y creación de noticias. }
+		\item{{\bf Se accede a:} Página principal identificado o no.}
+		\item{{\bf Se accede desde:} Página principal identificado o no.}
+		\item{{\bf Descripción:} Desde esta pantalla el redactor, puede llevar el mantenimiento de sus datos
+				y la gestión de sus noticias. Desde la creación hasta la supervisión del estado de las mismas.
+				Hay una pestaña {\bf datos} donde se accede a todos los datos y una pestaña {\bf redacción}}
+				en donde el redactor crea la noticia o modifica alguna.
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato\\
+			\hline
+			Ruta & Texto & Variable & "Inicio $>$ Economía $>...$"\\
+			\hline
+			Email/login & texto  & 150 & email\\
+			\hline
+			Contraseña & contraseña & 8 & alfanumérico\\
+			\hline
+			Nombre & texto & 60 & texto \\
+			\hline
+			Alias & texto & 60 & texto \\
+			\hline
+			Apellidos & texto & 60 & texto \\
+			\hline
+			Dirección & texto & 160 & texto \\
+			\hline
+			Provincia & texto & 60 & texto \\
+			\hline
+			Población & texto & 80 & texto \\
+			\hline
+			Fecha nacimiento & Fecha & 8 & dd/mm/aaaa \\
+			\hline
+			Forma de cobro & Cuenta & 20 & numérico \\
+			\hline
+			Agencia & combo & & combo\\
+			\hline
+			Tipo & combo & & combo\\
+			\hline
+			\hline
+			Filtros & & & \\
+			\hline
+			Listado noticias & & & List. tabular\\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}
+	
+	
+\item{Mantenimiento suscriptores y suscripciones (ver figura \ref{altasuscriptor}):}
+	\begin{itemize}
+		\item{{\bf Nombre:} Mant. suscriptor}
+		\item{{\bf Título:} Gestión de suscriptor}
+		\item{{\bf Tipo:} Entrada y salida de datos}
+		\item{{\bf Usuarios:} Nuevos suscriptores y suscriptores existentes. }
+		\item{{\bf Se accede a:} Página principal identificado o no.}
+		\item{{\bf Se accede desde:} Página principal y login.}
+		\item{{\bf Descripción:} He pensado utilizar la misma pantalla para todo, aunque también podría dividirla en pestañas
+					como en el caso del editor y redactor. Para los suscriptores nuevos introducirán todos sus datos y 
+					podrán realizar las suscripciones que deseen. Para los ya registrados en el periódico, tendrán la posibilidad
+					de modificar los criterios de sus suscripciones y como no sus datos personales y de facturación.}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud& Formato\\
+			\hline
+			Ruta & Texto & Variable & "Inicio $>$ Economía $>...$"\\
+			\hline
+			Email/login & texto  & 150 & email\\
+			\hline
+			Contraseña & contraseña & 8 & alfanumérico\\
+			\hline
+			Nombre & texto & 60 & texto \\
+			\hline
+			Apellidos & texto & 60 & texto \\
+			\hline
+			Dirección & texto & 160 & texto \\
+			\hline
+			Provincia & texto & 60 & texto \\
+			\hline
+			Población & texto & 80 & texto \\
+			\hline
+			Fecha nacimiento & Fecha & 8 & dd/mm/aaaa \\
+			\hline
+			Forma de pago & Cuenta/tarjeta... & 20 & numérico \\
+			\hline
+			Secciones & checkbox & 1 &  \\
+			\hline
+			Duración & Selección & &  \\
+			\hline
+			Listado suscripciones & & & \\
+			\hline
+			Listado redactores & & & List. tabular \\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}	
+
+\item{Mantenimiento publicidad: No ha sido diseñada gráficamente, pero sigue la estructura similar a las anteriores.}
+	\begin{itemize}
+		\item{{\bf Nombre:} Mant. publicidad y datos publicistas}
+		\item{{\bf Título:} Gestión de la publicidad}
+		\item{{\bf Tipo:} Entrada y salida de datos}
+		\item{{\bf Usuarios:} Existentes y nuevos publicistas. }
+		\item{{\bf Se accede a:} Página principal identificado como publicista.}
+		\item{{\bf Se accede desde:} Login identificado como publicista.}
+		\item{{\bf Descripción:} Sigue la misma estructura que la mayoría. Dos pestañas, una con los datos de publicista y 
+					otra con la gestión de la publicidad. Desde esta se puede seleccionar el formato de la publicidad
+					(banner, botón, megabanner, pop-up, etc.), su tamaño, si sale en portado o no, la sección y la
+					frecuencia.}
+		\item{
+		\begin{tabular}[t]{|l | l | l | l |}
+			\hline
+			Campo& Tipo de campo & Longitud & Formato\\
+			\hline
+			Ruta & Texto & Variable & "Inicio $>$ Economía $>...$"\\
+			\hline
+			Email/login & texto  & 150 & email\\
+			\hline
+			Contraseña & contraseña & 8 & alfanumérico\\
+			\hline
+			Empresa & texto & 60 & texto \\
+			\hline
+			Nombre & texto & 60 & texto \\
+			\hline
+			Apellidos & texto & 60 & texto \\
+			\hline
+			Dirección & texto & 160 & texto \\
+			\hline
+			Provincia & texto & 60 & texto \\
+			\hline
+			Población & texto & 80 & texto \\
+			\hline
+			Fecha nacimiento & Fecha & 8 & dd/mm/aaaa \\
+			\hline
+			Forma de pago & Cuenta & 20 & numérico \\
+			\hline
+			Días de pago & Combo selección & & Combo selección \\
+			\hline
+			\hline
+			Sección & Combo selección & 1 &  \\
+			\hline
+			Portada & Selección & 1 & checkbox \\
+			\hline
+			Frecuencia & Selección & 1 &checkbox  \\
+			\hline
+			Formato & Selección & 1 &checkbox \\
+			\hline
+			Tamaño & Selección & 1 &checkbox \\
+			\hline
+		\end{tabular}
+		}
+	\end{itemize}	
+
+\item{Mensajes de error: Mostrará mensajes en los que se produce algún fallo del sistema, falta de datos introducidos
+		por parte del usuario, errores en el formato introducido, errores en la identificación, no registrado, etc.}
+\end{itemize}
+Los formatos mostrados de pantallas son solo para los usuarios sin limitaciones visuales, para estos aparece un botón (aún
+ por determinar su situación y aspecto) mediante el cual se cambiará la hoja de estilo (css) por otra con unos colores 
+que mejoren el contraste de los textos. También no tengo clara la consideración de que publicidad debe mostrarse, ya
+que no es cuestión del periódico sino del propio publicista, sin entrar en los productos que se intentan publicitar.
+\newpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[totalheight=0.95\textheight]{portada.png}
+\caption[Página principal del periódico]
+{Página principal del periódico, vista por cualquier usuario.}\label{portada}
+\end{figure}
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[totalheight=0.95\textheight]{noticia.png}
+\caption[Noticia completa]
+{Noticia completa, vista por cualquier registrado en esa sección.}\label{noticia}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[totalheight=0.75\textheight]{comentarios.png}
+\caption[Vista e introducción de comentarios.]
+{Listado con los comentarios realizados por los suscriptores, además del formulario para realizarlos. }\label{comentarios}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{editordatospers.png}
+\caption[Datos personales del editor o redactor.]
+{Edición o creación de los datos personales del editor o redactor. }\label{editordatos}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{editoredicion.png}
+\caption[Creación, modificación de una edición.]
+{Creación, modificación de una edición del periódico. Incluyendo la selección de las noticias. }\label{editoredicion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{editorsuscripciones.png}
+\caption[Gestionar las suscripciones y sus informes.]
+{Gestionar por parte del editor las suscripciones, así como extraer los informes disponibles.}\label{editorsuscripciones}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{editorredactores.png}
+\caption[Gestionar los redactores.]
+{El editor puede ver los redactores que hay en el periódico, además de dar de alta o baja a los mismos.}\label{editorredactores}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{editorsecciones.png}
+\caption[Gestionar las secciones.]
+{Aquí podrá gestionar el editor las secciones y los informes relacionados.}\label{editorsecciones}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{login.png}
+\caption[Identificación en el sistema]
+{Pantalla para identificarse en el sistema.}\label{login}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[totalheight=0.70\textheight]{altasuscriptor.png}
+\caption[Creación, modificación de los datos de un suscriptor.]
+{Creación, modificación y baja de la suscripción de un cliente existente o de uno nuevo. }\label{altasuscriptor}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{redactordatos.png}
+\caption[Gestionar los datos de los redactores]
+{Gestionar los datos de los redactores, bien como nuevo redactor o modificar los datos existentes}\label{redactordatos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{redactorcrearnoticia.png}
+\caption[Gestionar]
+{}\label{redactorcrearnoticia}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{redactormisnoticias.png}
+\caption[Gestionar las noticias que tenga un redactor]
+{Gestionar las noticias que tenga un redactor para ver el estado de la misma.}\label{redactormisnoticias}
+\end{figure}
+
+
+
+
+
+%----------------------------------
+\subsection{Diseño de informes} 
+%----------------------------------
+Los informes constituyen uno de los apartados para proporcionar al usuario
+información del sistema. Y por este motivo los informes están separados
+dependiendo el usuario que lo solicita. Todos ellos siguen la misma estructura
+que podemos ver en la figura \ref{informe}, excepto el de imprimir una noticia
+o la portada como es obvio. Son los siguientes:
+
+\begin{itemize}
+\item Suscriptores:
+	\begin{itemize}
+	\item Noticia completa: formato similar a la figura \ref{noticia}.
+	\end{itemize}
+\item Redactores:
+	\begin{itemize}
+	\item Noticia completa. 
+	\item Listado de "mis noticias": Muestra un listado para imprimir con los
+		datos de las noticias de un redactor. Datos:
+			\begin{itemize}
+			\item Titulo
+			\item Fecha
+			\item Publicación
+			\end{itemize}	
+	\end{itemize}
+\item Editor:
+	\begin{itemize}
+		\item Noticia completa. 
+		\item Listado de noticias pendientes publicación, con los siguientes datos:
+		\begin{itemize}
+			\item Titulo 
+			\item Fecha
+			\item Redactor
+			\item Sección
+		\end{itemize}
+		\item Los más publicados: redactores. Informe con los nombres de los redactores y cantidad de noticias (nombre + número de noticias).
+		\item Las más comentadas: Noticias y cantidad de comentarios.
+		\item Listado con las suscripciones: Identificación de usuarios, nombre, fecha de alta, baja, Vencimiento.
+		\item Suscripciones con vencimientos próximos.
+		\item Informe usuarios pendientes de cobro.
+	\end{itemize}
+\item Publicistas:
+	\begin{itemize}
+		\item Factura.
+		\item Listado de productos por varios filtros.
+	\end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{informe.png}
+\caption[Estructura de los informes.]
+{Estructura de los informes.}\label{informe}
+\end{figure}
+
+%----------------------------------
+\section{Diseño de procesos}
+%----------------------------------
+Para diseñar los procesos se ofrece una visión general de cómo se divide el código de la
+aplicación en módulos, sin entrar en demasiados detalles acerca de la implementación. Cada
+módulo representa un conjunto de sentencias dedicadas a realizar una misma actividad. Los
+atributos principales de cada módulo son: su entrada y salida, el tipo de proceso, las interfaces relacionadas, su funcionamiento
+a alto nivel (pseudocódigo). Debemos considerar que cada módulo se conecta con otro "proceso" pero no sabes
+su funcionamiento interno, solamente lo que debe hacer.
+
+Ya que este apartado va a ser el inicio del siguiente hito debemos considerar si los datos 
+que recopilamos son los apropiados. Para llevar esta tarea a buen término, he decidido utilizar
+la siguiente especificación:
+\begin{itemize}
+\item Nombre
+\item Tipo de proceso
+\item Tablas
+\item Interfaces relacionadas
+\item Datos de entrada
+\item Datos Salida
+\item Pseudocódigo
+\end{itemize}
+Además como resultado de utilizar cualquier módulo, siempre dará una salida. Bien sea un error en el caso 
+que falle algo en el mismo o bien, un mensaje de éxito. Con lo que siempre se mantendrá al usuario 
+informado del estado de su consulta, modificación, eliminación, etc.
+\subsection{Módulos}
+\subsubsection{Login}
+	\begin{itemize}
+		\item Nombre: Login
+		\item Tipo de proceso: en línea
+		\item Tablas: Usuario, Redactor, Editor, Suscriptor
+		\item Interfaces relacionadas: Identificarse en el sistema, Mensajes de error
+		\item Datos de entrada: Login y contraseña
+		\item Datos Salida: Identificado en el sistema o Error.
+		\item{ Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Login]{login.txt}
+
+\subsubsection{Portada}
+	\begin{itemize}
+		\item Nombre: Portada
+		\item Tipo de proceso: en línea
+		\item Tablas: Noticias, Publicidad, Secciones, Ediciones, Usuario, 
+		\item Interfaces relacionadas: Página principal, Mensajes de error
+		\item Datos de entrada: Nombre de usuario, fecha servidor.
+		\item Datos Salida: Portada.
+		\item{ Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Creación de la portada]{portada.txt}
+
+\subsubsection{Altas Datos usuarios}
+	\begin{itemize}
+		\item Nombre: Altas Datos usuarios
+		\item Tipo de proceso: en línea
+		\item Tablas: Usuario, Redactor, Editor, Suscriptor y publicistas
+		\item Interfaces relacionadas: Página principal, Mensajes de error, Identificarse en el sistema,
+			Mantenimiento suscriptores, Mantenimiento publicidad, Redacción y Menú Editor.
+		\item Datos de entrada: Nombre de usuario, fecha servidor.
+		\item Datos Salida: Confirmación alta de usuario o error.
+		\item{Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Altas de usuario]{altas.txt}
+
+\subsubsection{Modificación de usuarios}
+	\begin{itemize}
+		\item Nombre: Modificación Datos usuarios
+		\item Tipo de proceso: en línea
+		\item Tablas: Usuario, Redactor, Editor, Suscriptor y publicistas
+		\item Interfaces relacionadas: Mensajes de error, Mantenimiento suscriptores, Mantenimiento publicidad, Redacción y Menú Editor.
+		\item Datos de entrada: Datos de usuario.
+		\item Datos Salida: Confirmación modificación de usuario o error.
+		\item{Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Modificar usuario]{modificarusers.txt}
+
+
+\subsubsection{Baja de usuarios}
+	\begin{itemize}
+		\item Nombre: Baja  Datos usuarios
+		\item Tipo de proceso: en línea
+		\item Tablas: Usuario, Redactor, Editor, Suscriptor y publicistas
+		\item Interfaces relacionadas: Mensajes de error, Menú Editor.
+		\item Datos de entrada: Datos de usuario.
+		\item Datos Salida: Confirmación baja de usuarios o error.
+		\item{Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Baja de usuario]{bajausers.txt}
+
+\subsubsection{Alta de noticia}
+	\begin{itemize}
+		\item Nombre: Alta de noticia
+		\item Tipo de proceso: en línea
+		\item Tablas: Redactor, Noticias, Multimedia, Galeria
+		\item Interfaces relacionadas: Mensajes de error, Redacción .
+		\item Datos de entrada: Usuario redactor.
+		\item Datos Salida: Confirmación alta de noticia o error.
+		\item{Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Alta de noticia]{altanoticia.txt}
+
+\subsubsection{Baja de noticia}
+	\begin{itemize}
+		\item Nombre: Baja de noticia
+		\item Tipo de proceso: en línea
+		\item Tablas: Editor, Redactor, Noticias, Multimedia, Galería
+		\item Interfaces relacionadas: Mensajes de error, Redacción .
+		\item Datos de entrada: Usuario redactor o editor.
+		\item Datos Salida: Confirmación baja de noticia o error.
+		\item{Pseudocódigo:}			
+	\end{itemize}
+\VerbatimInput[frame=single, framesep=2mm, rulecolor=\color{gray}, 
+%               numbers=left, 
+               label=Alta de noticia]{bajanoticia.txt}
+\newpage
+\begin{thebibliography}{10}
+\bibitem{Sommerville} Sommerville, I., 2005. Ingeniería de software (7ª edición)
+\bibitem{metrica} Métrica v3 \\ \url{http://www.csi.map.es/csi/metrica3/}
+\bibitem{w3c} W3C Accesibility \\ \url{http://www.w3c.es/Traducciones/es/WAI/intro/accessibility}
+\bibitem{cermi} Cermi, Comité Español de Representantes de Personas con Discapacidad \\ \url{http://www.cermi.es}
+\bibitem{taw} Test de accesibilidad web \\ \url{http://www.tawdis.net/taw3/cms/es}
+\bibitem{validator} W3C Markup Validation Service \\ \url{http://validator.w3c.org}
+\bibitem{apuntes} Cristina Campos, Reyes Grangel y Vicente Verde. Apuntes d'Enginyeria del Programari de gestió I (IG16)
+\bibitem{wikipedia} Wikipedia \\ \url{http://es.wikipedia.org/wiki/Portada}
+\end{thebibliography}
+\printindex
+%-------------
+\end{document}
+%-------------

@@ -1,0 +1,25 @@
+if ComprobarSesion("Redactor") = Verdadero then 
+	if  ComprobarPublicacion(noticia) then
+		Error : no se puede eliminar una noticia publicada
+	else
+		if PedirConfirmacion = ok then
+			Eliminar noticia
+			La galeria se mantiene como material de archivo
+			Mostrar eliminacion correcta
+		else
+			Mostrar no ha sido eliminada
+		end if	
+	else
+
+	end if	
+else if ComprobarSesion("Editor") = Verdadero
+	if PedirConfirmacion = ok then
+		Eliminar noticia
+		La galeria se mantiene como material de archivo
+		Mostrar eliminacion correcta
+	else
+		Mostrar no ha sido eliminada
+	end if	
+
+end if
+

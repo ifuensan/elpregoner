@@ -1,0 +1,21 @@
+if ComprobarSesion( "Redactor", "suscriptor", "publicista")= Verdadero then 
+	BuscarUsuario(usuario.login) 
+	if no es baja(usuario)
+		si es el propio usuario then 
+			Pedir confirmacion si acepta entonces
+				Modificar sus datos.
+			sino 
+				Error
+		sino
+			Error
+	end if
+end if
+if ComprobarSesion("Editor")
+	Puede modificar cualkier dato, excepto login y contraseña
+	Pedir confirmacion si acepta entonces
+		Modifica datos
+		Envio email con datos modificados
+	sino
+		Error
+	end si
+end if
